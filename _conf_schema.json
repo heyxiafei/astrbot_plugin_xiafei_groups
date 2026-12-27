@@ -1,0 +1,18 @@
+{
+  "enabled":{"description":"启用专用群助手","type":"bool","default":false,"hint":"仅在独立 WeChat Native 机器人中打开，关闭时拦截目标实例上的群聊命令。"},
+  "group_mode":{"description":"按群隔离资料与功能","type":"bool","default":false,"hint":"仅使用数据目录 spaces.json 精确绑定的平台、账号与群 ID。未配置或失效时静默。资讯仅取本群条目，点名和主动均需资讯群名单，主动另需 auto_news。"},
+  "platform_id":{"description":"本工作区的机器人 ID","type":"string","default":"xf-fans"},
+  "account_id":{"description":"专用账号 ID","type":"string","default":"","hint":"与 Native 中配置的账号逐字一致，留空不启用。"},
+  "groups":{"description":"获准群 ID","type":"list","default":[],"hint":"只能写完整的 @chatroom ID。还须存在于 Native 白名单。空列表不会接收任何群。"},
+  "library_groups":{"description":"允许点名查询本地资料的群 ID","type":"list","default":[],"hint":"填写完整群 ID。仅使用插件数据目录 library.json 内 groups 含本群且 approved 为 true 的作品、教程和常见问题。"},
+  "guide_groups":{"description":"允许点名问「试打指南」的群 ID","type":"list","default":[],"hint":"仅匹配本机已审核的 xf-local/astrbot_plugin_xf_trial_guide 1.0.0 裸命令。须在宿主和本群启用，填写完整群 ID。"},
+  "digest_groups":{"description":"允许低频群摘的群 ID","type":"list","default":[]},
+  "news_groups":{"description":"允许小资讯的群 ID","type":"list","default":[]},
+  "digest_time":{"description":"群摘时间（上海）","type":"string","default":"19:30"},
+  "news_time":{"description":"资讯时间（上海）","type":"string","default":"10:00"},
+  "quiet_start":{"description":"免打扰开始小时","type":"int","default":22},
+  "quiet_end":{"description":"免打扰结束小时","type":"int","default":8},
+  "min_msgs":{"description":"主动群摘最少有效消息数","type":"int","default":12},
+  "min_speakers":{"description":"主动群摘最少发言人数","type":"int","default":3},
+  "cooldown":{"description":"同群点名间隔秒数（至少 30 秒）","type":"int","default":180}
+}

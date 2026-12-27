@@ -1,0 +1,151 @@
+[
+  {
+    "platform_id": "native-a",
+    "account_id": "a",
+    "group": "room@chatroom",
+    "topic": "3D 打印",
+    "enabled": true,
+    "features": {
+      "memory": true,
+      "library": true,
+      "summary": true,
+      "digest": false,
+      "news": true,
+      "auto_news": false,
+      "guide": true
+    },
+    "memories": [
+      {
+        "id": "start",
+        "title": "试打模型",
+        "aliases": ["新手入门", "入门建议"],
+        "content": "先下载试打模型，打印一小段配合面，确认间隙再打整件。",
+        "source": "试打模型 · 第一节",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "decision",
+        "title": "近期决定",
+        "aliases": ["上次约定"],
+        "content": "周六下午两点一起试打收纳箱。",
+        "source": "3D 打印活动记录",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "rules",
+        "title": "群规",
+        "aliases": ["群约定"],
+        "content": "提问时请附耗材、喷嘴尺寸和切片参数。",
+        "source": "3D 打印群公告",
+        "approved": true,
+        "recalled": false
+      }
+    ],
+    "library_ids": [
+      "box",
+      "assembly",
+      "stringing"
+    ],
+    "news": []
+  },
+  {
+    "platform_id": "native-a",
+    "account_id": "a",
+    "group": "ai@chatroom",
+    "topic": "AI 入门",
+    "enabled": true,
+    "features": {
+      "memory": true,
+      "library": true,
+      "summary": false,
+      "digest": false,
+      "news": false,
+      "auto_news": false,
+      "guide": false
+    },
+    "memories": [
+      {
+        "id": "start",
+        "title": "AI 入门教程",
+        "aliases": ["新手入门", "入门建议"],
+        "content": "从 AI 入门教程的第一个练习开始，用同一段示例文字比较两种提问方式。",
+        "source": "AI 入门教程 · 第一节",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "decision",
+        "title": "近期决定",
+        "aliases": ["上次约定"],
+        "content": "下次一起比较两种提问方式的输出。",
+        "source": "AI 入门活动记录",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "rules",
+        "title": "群规",
+        "aliases": ["群约定"],
+        "content": "分享案例请同时附上问题和脱敏后的输出。",
+        "source": "AI 入门群公告",
+        "approved": true,
+        "recalled": false
+      }
+    ],
+    "library_ids": [
+      "intro"
+    ],
+    "news": []
+  },
+  {
+    "platform_id": "native-a",
+    "account_id": "a",
+    "group": "home@chatroom",
+    "topic": "智能家居",
+    "enabled": true,
+    "features": {
+      "memory": true,
+      "library": true,
+      "summary": true,
+      "digest": false,
+      "news": false,
+      "auto_news": false,
+      "guide": false
+    },
+    "memories": [
+      {
+        "id": "start",
+        "title": "配网说明",
+        "aliases": ["新手入门", "入门建议"],
+        "content": "先看配网说明，让手机连上 2.4 GHz 网络，再按设备说明进入配对模式。",
+        "source": "配网说明 · 第一节",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "decision",
+        "title": "近期决定",
+        "aliases": ["上次约定"],
+        "content": "周日先给客厅灯做配网演示。",
+        "source": "智能家居活动记录",
+        "approved": true,
+        "recalled": false
+      },
+      {
+        "id": "rules",
+        "title": "群规",
+        "aliases": ["群约定"],
+        "content": "求助时请写清设备型号和指示灯状态。",
+        "source": "智能家居群公告",
+        "approved": true,
+        "recalled": false
+      }
+    ],
+    "library_ids": [
+      "pair"
+    ],
+    "news": []
+  }
+]

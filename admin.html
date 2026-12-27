@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>分群管理台 · 夏飞小助手</title>
+<style nonce="__NONCE__">
+:root{--ink:#192c2b;--muted:#607371;--line:#dce5e2;--green:#116859;--mint:#e2f4ec;--red:#a83c32;--paper:white}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f6;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}
+h1,h2,h3,p{margin:0}
+h1{font-size:26px;line-height:1.35;letter-spacing:-.03em}
+h2{font-size:18px}
+h3{font-size:16px}
+small,.small{font-size:13px;color:var(--muted)}
+button,input,textarea,select{font:inherit;color:inherit;background:white;border:1px solid #ccd9d5;border-radius:9px;padding:8px 12px;min-width:0}
+button{cursor:pointer;font-weight:550;line-height:1.45;font-size:14px;transition:background .14s}
+button:hover{background:#f0f6f4;border-color:#9ebbb2}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus,select:focus,textarea:focus{outline:3px solid #83c6b9;outline-offset:1px}
+input:not([type=checkbox]),textarea,select{width:100%}
+textarea{resize:vertical}
+.primary{background:var(--green);border-color:var(--green);color:white}
+.primary:hover{background:#0d5146}
+.link{background:none;border-color:transparent;color:var(--green);padding:5px 7px}
+.danger{color:var(--red)}
+.danger:hover{background:#fff3f2;border-color:#f4cac5}
+.fill{width:100%}
+.row,.between{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.between{justify-content:space-between}
+.stack{display:grid;gap:14px;min-width:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.top,main{max-width:1480px;margin:auto;padding:16px clamp(14px,3vw,48px)}
+.brand{font-size:18px;font-weight:700;gap:11px}
+.tag{display:inline-block;border-radius:6px;padding:3px 8px;font-size:12px;line-height:1.5;font-weight:600;color:#596a68;background:#eff3f2}
+.ok{color:var(--green);background:var(--mint)}
+.pending{color:#915715;background:#fff2d9}
+main{display:grid;grid-template-columns:238px minmax(0,1fr);align-items:start;gap:26px;padding-top:26px;padding-bottom:52px}
+.panel,.entry,dialog{border-radius:16px;background:white;border:1px solid var(--line);padding:20px;box-shadow:0 2px 5px #1a3c3404}
+aside{position:sticky;top:18px;min-width:0;padding:16px!important}
+#rooms{display:grid;gap:5px;max-height:55vh;overflow:auto;margin:12px 0}
+.room{display:flex;align-items:start;gap:10px;text-align:left;padding:12px 9px;border:1px solid transparent;border-radius:11px}
+.room .info{flex:1;min-width:0}
+.room small{display:block;font-size:12px;font-weight:400;margin-top:3px}
+.room[aria-pressed=true]{background:#e8f5ef;border-color:#cee9de;color:var(--green)}
+.dot{display:block;flex:none;width:8px;height:8px;margin-top:7px;border-radius:100%;background:#b7c4c2}
+.dot.on{background:#269477}
+#workspace{min-width:0}
+#identity{margin:6px 0 0;color:var(--muted);font-size:13px;white-space:pre-wrap}
+#columns{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(282px,32%);gap:22px;align-items:start}
+#tabs{display:flex;gap:16px;border-bottom:1px solid #cfded9;margin-bottom:16px;overflow:auto}
+#tabs button{border:0;border-bottom:3px solid transparent;background:none;border-radius:0;padding:10px 2px;flex:none;color:var(--muted);font-size:15px}
+#tabs button[aria-pressed=true]{color:var(--green);border-color:var(--green);font-weight:700}
+#entries{display:grid;gap:12px;margin-top:14px;grid-template-columns:minmax(0,1fr)}
+.entry p{margin:10px 0;white-space:pre-wrap}
+.entry footer{border-top:1px solid #edf0ef;margin-top:14px;padding-top:11px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.entry footer button:last-child{margin-left:auto}
+.entry .source{display:block;margin-top:5px}
+.choice{display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer}
+.choice small{display:block;margin-top:3px}
+input[type=checkbox]{appearance:none;position:relative;flex:none;margin:0;width:40px;height:24px;border:none;border-radius:20px;background:#c6d1cf;cursor:pointer}
+input[type=checkbox]:checked{background:var(--green)}
+input[type=checkbox]::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;background:white;border-radius:50%;box-shadow:0 1px 3px #0002}
+input[type=checkbox]:checked::after{left:19px}
+#trial{position:sticky;top:18px;border-top:4px solid #2b8a76}
+#trial .choice{font-size:14px;margin:2px 0}
+#answer{min-height:110px;white-space:pre-wrap;border-radius:12px;background:#f1f7f4;padding:15px;font-size:14px}
+#examples{display:flex;flex-wrap:wrap;gap:6px}
+#examples button{font-size:13px;border-radius:20px;padding:6px 10px;color:var(--green)}
+#trial p{margin-top:4px}
+#policyBar{margin-top:14px;gap:12px}
+#policyBar button{color:var(--green);border-color:#aecfc6}
+#compare{margin-top:16px;padding:16px 18px}
+#compare .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+#compare article{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-radius:11px;background:#f3f8f6;padding:14px;font-size:14px}
+#compare .reply{border-top:1px solid #d9e7e2;padding-top:9px;width:100%;white-space:pre-wrap}
+#compare article button{margin-top:auto;padding:3px 0;font-size:13px}
+#compare .caption{margin:6px 0 0}
+#compare .choice{font-size:13px;gap:8px;flex-wrap:wrap}
+#compare h3{margin-top:12px}
+#diagnostic:empty{display:none}
+#importPreview:empty{display:none}
+#importPreview article{border-top:1px solid var(--line);padding-top:10px}
+#importPreview p{margin:4px 0}
+#importPreview small{display:block}
+#importText{font:13px/1.55 ui-monospace,monospace;min-height:132px}
+#trial.twoTurn{position:static}
+#simulation{background:#f1f7f4;border-radius:10px;padding:12px;gap:6px}
+#simulation select{font-size:14px;margin-top:5px}
+#continue button{font-size:13px;padding:6px 9px}
+#continue small{width:100%}
+#diagnostic{color:var(--green)}
+.versions{border-left:3px solid #aedacb;padding-left:12px;margin-top:10px}
+.versions p{margin:2px 0 7px}
+.versions small{font-weight:600}
+@media(max-width:980px){#compare .grid{grid-template-columns:minmax(0,1fr)}}
+dialog{padding:24px;width:min(500px,94vw);max-height:92dvh;box-shadow:0 18px 70px #112f2e3d;color:inherit}
+dialog::backdrop{background:#102e2c66}
+#fields label{font-size:14px;font-weight:550;display:grid;gap:5px}
+#fields label.choice{display:flex}
+#fields input,#fields select,#fields textarea{font-weight:400}
+#fields small{font-weight:400}
+#error{color:var(--red)}
+#error:empty,#notice:empty{display:none}
+#notice{background:white;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:8px;padding:10px 14px;margin-top:14px}
+#notice.danger{border-color:#e1a49b}
+#empty{padding:36px 18px;text-align:center}
+@media(max-width:1080px){
+  main{grid-template-columns:215px minmax(0,1fr);gap:18px}
+  #columns{grid-template-columns:minmax(0,1fr)}
+  #trial{grid-row:1;position:static}
+  #answer{min-height:64px}
+  #trial textarea{height:64px}
+}
+@media(max-width:710px){
+  main{display:block;padding-top:14px}
+  aside{position:static;margin-bottom:18px;padding:12px!important}
+  #rooms{display:flex;gap:8px;overflow:auto;margin:8px 0 0}
+  .room{flex:0 0 162px;padding:8px}
+  #rooms small{font-size:11px}
+  .top{padding-top:12px;padding-bottom:12px}
+  .brand{font-size:16px}
+  .panel,.entry{padding:15px}
+  #tabs{gap:12px}
+  #tabs button{font-size:14px}
+  h1{font-size:23px}
+  #columns{gap:12px;margin-top:16px}
+  #trial{gap:10px}
+  #export{font-size:13px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="top between">
+    <div class="brand row">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="10" fill="#116859"/>
+        <path d="M8 10h18M8 16h13M8 22h7l5 4v-4h5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      夏飞小助手 <span class="tag ok">本机草稿</span>
+    </div>
+    <button id="export" disabled>导出全部群 ZIP ↓</button>
+  </div>
+</header>
+<main>
+  <aside class="panel">
+    <div class="between"><h2>我的群 <small id="count"></small></h2><button id="add" class="link" disabled>＋ 新增群</button></div>
+    <nav id="rooms" aria-label="切换群"></nav>
+    <p class="small">仅用合成数据。保存只更新本机草稿，不连接微信。</p>
+  </aside>
+  <section id="workspace">
+    <div class="between">
+      <div>
+        <div class="row"><h1 id="topic">读取草稿中…</h1><span id="enabled"></span></div>
+        <p id="identity"></p>
+      </div>
+      <div class="row"><button id="rename" disabled>修改主题</button><button id="toggle" disabled>启停本群</button></div>
+    </div>
+    <div id="notice" role="status"></div>
+    <div id="policyBar" class="row" hidden>
+      <button id="policy">答复设置</button>
+      <button id="freeTrial">自由试问</button>
+      <button id="importData">插件导入</button>
+      <small id="savedPolicy"></small>
+    </div>
+    <section id="compare" class="panel" aria-label="同题对照" hidden></section>
+    <div id="columns" hidden>
+      <section>
+        <nav id="tabs" aria-label="管理项目"></nav>
+        <div id="tools" class="between"></div>
+        <div id="entries"></div>
+      </section>
+      <section id="trial" class="panel stack">
+        <div><h2>本群试问</h2><p class="small" id="trialName"></p></div>
+        <label class="choice"><span id="mode">模拟点名</span><input type="checkbox" id="mention" checked></label>
+        <div id="simulation" class="stack" hidden>
+          <label>本页模拟成员 · 已确认经验
+            <select id="scenario"><option value="none">无记录</option></select>
+          </label>
+          <small>仅在本机模拟所选问题，不读取成员文件。切换选项会清空本页试问进度。临时经验最多保留 10 分钟，不写入草稿或 ZIP。</small>
+          <button id="clearTrial" type="button">清除试问和模拟记录</button>
+        </div>
+        <div id="examples"></div>
+        <textarea id="question" rows="3" maxlength="120" placeholder="输入问题，或点击上方示例" aria-label="试问内容"></textarea>
+        <button class="primary fill" id="ask">预览回复</button>
+        <div id="answer" role="status"></div>
+        <small id="diagnostic"></small>
+        <div class="row" id="continue" hidden></div>
+        <small id="quickInfo" hidden>两轮校准已开启。这里可立即再试，实际宿主仅允许同人同题在澄清后 30 秒内点名快答一次，其他请求仍受群冷却限制。</small>
+        <small>查到单条资料后，可在 10 分钟内继续点名追问一次。切群、保存或刷新会清除引用。这里不模拟宿主冷却。</small>
+        <small>按本群已保存设置试问，仅模拟已获资料和资讯权限。无聊天记录，未加载指南扩展。实际使用还须宿主启用、双名单授权和插件审核。</small>
+      </section>
+    </div>
+  </section>
+</main>
+</div>
+<dialog id="modal" aria-labelledby="heading">
+  <form id="form" class="stack">
+    <h2 id="heading"></h2><p class="small" id="context"></p>
+    <div id="fields" class="stack"></div>
+    <div id="error" role="alert"></div>
+    <div class="between"><button type="button" id="cancel">取消</button><button class="primary" id="submit">保存</button></div>
+  </form>
+</dialog>
+<script nonce="__NONCE__">
+"use strict";
+const $ = id => document.getElementById(id);
+const sections = {memories:"群记忆",pending:"待审记忆",library:"资料库",news:"资讯",features:"功能开关"};
+const kinds = {work:"作品",tutorial:"教程",faq:"常见问题"};
+const styles = {standard:"普通",brief:"简短",steps:"分步"};
+const levels = {standard:"普通",beginner:"入门",advanced:"进阶"};
+const switches = {
+  memory:["群记忆","只答已审核且仍有效的本群条目。"],
+  library:["资料查询","作品、教程和常见问题还需资料群名单。"],
+  summary:["点名总结","仅整理 Native 本群临时缓存。"],
+  digest:["定时群摘","同时需要点名总结、宿主名单和定时设置。"],
+  news:["点名资讯","只读本群近七天的已审资讯，需资讯群名单。"],
+  auto_news:["主动资讯","同时需要点名资讯、宿主名单和定时设置。"],
+  guide:["允许试打指南","本机未加载。仅表达放行意愿，宿主仍需安装、核准并启用指定扩展。"]
+};
+const reasons = {
+  unbound:"本群已停用或未绑定。",no_native_at:"普通发言不触发回复。",
+  not_requested:"没有识别到可处理的明确请求。",off:"本群未开放该功能，或没有可用内容。",
+  no_memory:"未找到匹配的已审有效群记忆。",library_off:"资料查询未开启或未分配资料。",
+  no_approved_news:"近七天没有已审核且有效的本群资讯。",
+  no_single:"没有唯一匹配的已审资料。",
+  no_reference:"没有有效的上条资料，或找不到唯一关联的已审装配教程。请先查一条具体资料。"
+};
+const newPage=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,"0")).join("");
+let reviewPage=newPage(),inbox=null,sources=null;
+let page,previous=null,compareRound=0,folded=false,simulateInference=true;
+let state, current, section = "memories", generation = 0, busy = false;
+const identity = s => [s.platform_id,s.account_id,s.group];
+const same = (s,key) => identity(s).every((v,i)=>v === key[i]);
+const label = s => s.topic+" · "+identity(s).join(" / ");
+const modal = $("modal");
+function el(tag,style="",text=""){
+  const node=document.createElement(tag);
+  node.className=style;
+  node.textContent=text;
+  return node;
+}
+function btn(text,action,style=""){
+  const button=el("button",style,text);
+  button.type="button";
+  button.onclick=()=>{ if(!busy) action(); };
+  return button;
+}
+function notify(text="",bad=false){
+  $("notice").textContent=text;
+  $("notice").className=bad?"danger":"";
+}
+async function request(data){
+  const r=await fetch("/api",{method:"POST",mode:"same-origin",cache:"no-store",
+    headers:{"Content-Type":"application/json","X-Draft-Token":"__TOKEN__"},body:JSON.stringify(data)});
+  if(!r.ok){
+    const body=await r.json().catch(()=>({}));
+    throw new Error(body.error || "请求失败，请检查本机管理台是否仍在运行。");
+  }
+  return data.op==="export"?r.blob():r.json();
+}
+function resetTrial(){
+  generation++;
+  $("diagnostic").textContent="";
+  $("answer").textContent="试问结果会显示在这里，不会发送消息。";
+}
+function forget(){
+  previous=null;
+  $("continue").hidden=true;
+  $("continue").replaceChildren();
+}
+function pick(s){
+  if(busy) return;
+  if(modal.open) modal.close();
+  $("form").onsubmit=null;
+  $("fields").replaceChildren();
+  current=s;
+  inbox=null;
+  reviewPage=newPage();
+  folded=false;
+  simulateInference=true;
+  section="memories";
+  $("question").value="";
+  $("mention").checked=true;
+  $("mode").textContent="模拟点名";
+  notify();
+  render();
+}
+function render(){
+  page=newPage();
+  forget();
+  resetTrial();
+  const s=current;
+  $("columns").hidden=false;
+  for(const id of ["add","export","rename","toggle"]) $(id).disabled=false;
+  $("count").textContent=state.spaces.length;
+  $("rooms").replaceChildren();
+  for(const space of state.spaces){
+    const b=btn("",()=>pick(space),"room");
+    b.setAttribute("aria-pressed",String(space===s));
+    const info=el("div","info",space.topic);
+    info.append(el("small","",space.group),el("small","",space.platform_id+" / "+space.account_id));
+    b.append(el("span","dot"+(space.enabled?" on":"")),info);
+    b.title=label(space);
+    $("rooms").append(b);
+  }
+  $("topic").textContent=s.topic;
+  $("identity").textContent="平台 "+s.platform_id+"   /   账号 "+s.account_id+"   /   群 "+s.group;
+  $("enabled").textContent=s.enabled?"模拟已启用":"已停用";
+  $("enabled").className="tag"+(s.enabled?" ok":"");
+  $("toggle").textContent=s.enabled?"停用本群":"启用本群";
+  $("toggle").className=s.enabled?"":"primary";
+  $("trialName").textContent=label(s);
+  const policy=s.answer_policy, infer=!!policy?.infer_experience;
+  sources=null;
+  setupTrial(s);
+  $("policyBar").hidden=false;
+  $("savedPolicy").textContent=(policy?styles[policy.style||"standard"]:"普通 · 兼容旧版")+
+    "  /  打印经验推测"+(infer?"已开启":"已关闭")+
+    "  /  两轮校准"+(infer && policy.two_turn?"已开启":"已关闭")+"  /  只编排已审正文，未调用 AI 模型";
+  renderSection();
+  showComparison(s,!infer && simulateInference);
+}
+$("freeTrial").onclick=()=>{
+  $("trial").scrollIntoView({block:"nearest"});
+  $("question").focus();
+};
+function detailLabel(answer){
+  if(!answer.used_detail) return "";
+  const used=levels[answer.used_detail];
+  return answer.requested_detail===answer.used_detail?"采用"+used+"正文":
+    "缺少"+levels[answer.requested_detail]+"正文，回退到"+used+"正文";
+}
+function tryQuestion(s,text){
+  if(current!==s) return;
+  $("question").value=text;
+  $("trial").scrollIntoView({block:"nearest"});
+  ask();
+}
+async function showComparison(s,demo){
+  const box=$("compare"),ticket=++compareRound,version=state.version;
+  box.hidden=true;
+  box.replaceChildren();
+  try{
+    const data=await request({op:"compare",version,key:identity(s),demo});
+    if(ticket!==compareRound || current!==s || state.version!==version) return;
+    sources={sample:data.sample_source,native:data.native_source};
+    if(section==="pending") renderSection();
+    if(data.eligible.length) setupTrial(s,data.eligible);
+    if(!data.topics.length) return;
+    const head=el("div","between"), title=el("div","row"), body=el("div");
+    title.append(el("h2","","同题对照"),el("span","tag "+(demo?"pending":"ok"),demo?"仅演示":"已保存设置"));
+    head.append(title);
+    const tools=el("div","row");
+    if(!s.answer_policy?.infer_experience){
+      const toggle=el("label","choice","仅在对照中模拟开启推测"), input=el("input");
+      input.type="checkbox";input.checked=demo;
+      input.onchange=()=>{
+        simulateInference=input.checked;
+        showComparison(s,simulateInference);
+      };
+      toggle.append(input);tools.append(toggle);
+    }
+    const fold=btn("",()=>{folded=!folded;syncFold();},"link");
+    function syncFold(){
+      body.hidden=folded;
+      fold.textContent=folded?"展开对照":"收起对照";
+      fold.setAttribute("aria-expanded",String(!folded));
+    }
+    syncFold();tools.append(fold);head.append(tools);
+    const note=demo?(data.sample?"旧草稿未改动，仅此处使用三版合成样例并模拟开启推测。":"仅此处模拟开启推测。")+
+      "本群推测仍关闭，试问和导出使用已保存设置。":"按已保存设置模拟三次独立点名。";
+    body.append(el("p","small caption",note+" 正文标注仅供审核，群内看不到。"));
+    for(const topic of data.topics){
+      const line=el("div","between"), cards=el("div","grid");
+      line.append(el("h3","",topic.topic));
+      if(topic.topic==="PLA 拉丝" && data.topics.length===1){
+        line.append(btn("＋ 填入 PETG 翘边示例",()=>entryForm(s,"library",{
+          type:"faq",title:"PETG 翘边",aliases:["PETG翘边"],url:"https://example.org/faq/warp",
+          content:"对照首层四角的贴合情况，记录翘起的位置。",
+          variants:{beginner:"先看第一层的四角是否贴住。热床就是承托打印件的平台。记录哪个角先离开平台。",
+                    advanced:"比较不同床温下翘起的位置是否一致。保持模型与床温不变，只对比首层速度。"}
+        }),"link"));
+      }
+      for(const {text,answer} of topic.trials){
+        const card=el("article"), badge=answer.reason==="library_choices"?"需指定条目":detailLabel(answer);
+        card.append(el("span","tag "+(answer.reply?"ok":""),badge||(answer.reply?"普通正文":"保持静默")),
+          el("strong","",text),el("div","reply",answer.reply||reasons[answer.reason]||"无可用答复。"),
+          btn("带到本群试问 →",()=>tryQuestion(s,text),"link"));
+        cards.append(card);
+      }
+      body.append(line,cards);
+    }
+    box.append(head,body);box.hidden=false;
+  }catch(e){
+    if(ticket===compareRound && current===s) notify(e.message,true);
+  }
+}
+$("policy").onclick=()=>{
+  const s=current;
+  form("答复设置",label(s),"保存答复设置",()=>change(
+    {op:"policy",style:style.value,infer_experience:infer.checked,two_turn:two.checked},"答复设置已更新"));
+  const wrapper=el("label","","组织风格"), style=el("select");
+  for(const [k,v] of Object.entries(styles)) style.add(new Option(v,k));
+  style.value=s.answer_policy?.style||"standard";
+  wrapper.append(style,el("small","","用于本群单条资料和群记忆。简短版合并要点，分步版按句编号。原出处和条件保留。"));
+  const toggle=el("label","choice","按本次提问推测打印经验"), infer=el("input");
+  infer.type="checkbox";infer.checked=!!s.answer_policy?.infer_experience;
+  toggle.append(infer);
+  const calibrate=el("label","choice","两轮校准与同题经验"), two=el("input");
+  two.type="checkbox";two.checked=!!s.answer_policy?.two_turn;
+  infer.onchange=()=>{two.disabled=!infer.checked;if(two.disabled) two.checked=false;};
+  infer.onchange();
+  calibrate.append(two);
+  $("fields").append(wrapper,toggle,el("small","","默认关闭。仅对匹配的打印常见问题生效，不记录成员等级。关闭后仍可明确要求“从头讲”或“按进阶讲”。缺少对应正文时沿用普通版。"),
+    calibrate,el("small","","默认关闭，需先开启推测。拉丝或翘边有三版不同的已审正文时，线索不足会先答再问一句。可参考同人同题 10 分钟内、已成功答复的明确自述。本机试问可模拟已有确认记录。宿主读取独立记录还需管理员另行授权。"),
+    el("small","","只编排已审内容，不调用 AI 模型。菜单、摘要、资讯及权限不变。"));
+};
+$("importData").onclick=()=>{
+  const s=current,version=state.version,session=newPage();
+  let preview=null;
+  const modes={qa:"问答插件 · 导出 JSON",rss:"RSS 插件 · RSSItem 数组",a3:"A3 资讯 · 已审 news.json"};
+  const hints={
+    qa:"仅导入普通文字问答，问题末尾可带问号。审核后使用「查群记忆」和展示的别名点名查询。",
+    rss:"使用近七天条目的 chan_title、title、link 和 pubDate_timestamp。描述和图片会丢弃。仅支持公开 HTTPS 链接。",
+    a3:"仅导入 A3 已审资讯，原审核标记不沿用。标题、来源、链接、Unix 秒会在本群重新审核。"
+  };
+  function reset(){
+    preview=null;
+    box.replaceChildren();
+    $("error").textContent="";
+    $("submit").textContent="预览导入";
+  }
+  form("插件导入","目标群 · "+label(s),"预览导入",async()=>{
+    if(preview){
+      const dest=preview.kind;
+      const data={op:"import_pending",page:session,token:preview.token};
+      reset();
+      await change(data,"已送至「"+sections[dest]+"」，请逐条审核",dest);
+      return;
+    }
+    reset();
+    lock(true);
+    try{
+      const data=await request({op:"import_preview",version,key:identity(s),page:session,mode:mode.value,text:input.value});
+      if(!modal.open || current!==s || state.version!==version || !box.isConnected) return;
+      const dest=sections[data.kind];
+      box.append(el("strong","","待核对 · "+data.rows.length+" 条 → "+dest),el("small","","目标群 · "+label(s)));
+      for(const r of data.rows){
+        const card=el("article");
+        card.append(el("strong","",r.title));
+        if(r.content) card.append(el("p","",r.content),el("small","","查群记忆 "+r.aliases[0]));
+        card.append(el("small","","出处 · "+r.source));
+        if(r.url) card.append(el("small","",r.url),el("small","","发布时间 · "+new Date(r.ts*1000).toLocaleString()));
+        box.append(card);
+      }
+      box.append(el("small","","请在 5 分钟内送审。送审只新增待审条目，不开启功能，不发送消息。"));
+      preview=data;
+      $("submit").textContent="全部送至"+dest+"待审";
+      box.scrollIntoView({block:"nearest"});
+    }catch(e){$("error").textContent=e.message;}
+    finally{lock(false);}
+  });
+  const wrapper=el("label","","离线来源"),mode=el("select"),hint=el("small");
+  for(const [k,name] of Object.entries(modes)) mode.add(new Option(name,k));
+  wrapper.append(mode,hint);
+  const tools=el("div","between"),box=el("div","stack");
+  box.id="importPreview";
+  tools.append(btn("填入合成示例",()=>{
+    const ts=Math.floor(Date.now()/1000)-60;
+    const sample={
+      qa:{q:"试打照片怎么拍？",a:"保留侧面与底面，标出翘起的角。"},
+      rss:{chan_title:"合成工坊",title:"夹具装配图已更新",link:"https://example.org/notes/jig",pubDate_timestamp:ts},
+      a3:{title:"盒盖试打记录发布",source:"合成简报",url:"https://example.org/notes/lid",ts,approved:true}
+    };
+    input.value=JSON.stringify([sample[mode.value]],null,2);
+    reset();
+  }),el("small","","每批 1 至 20 条，最多 10 KiB"));
+  $("fields").append(wrapper,tools);
+  const input=field("粘贴合成 JSON 数组","","请勿粘贴真实成员资料。不会打开链接或读取文件。","textarea");
+  input.id="importText";
+  input.removeAttribute("maxlength");
+  input.spellcheck=false;
+  input.oninput=reset;
+  mode.onchange=()=>{
+    input.value="";
+    reset();
+    hint.textContent=hints[mode.value]+(mode.value==="qa"?"":" 导入资讯仅供点名，审批前需关闭主动资讯。");
+  };
+  mode.onchange();
+  $("fields").append(box);
+  modal.addEventListener("close",()=>{input.value="";box.replaceChildren();preview=null;},{once:true});
+};
+function showBodies(container,row){
+  if(row.type!=="faq"){
+    if(row.content) container.append(el("p","",row.content));
+    return;
+  }
+  const block=el("div","versions");
+  for(const [key,name] of Object.entries(levels)){
+    const text=key==="standard"?row.content:row.variants?.[key];
+    block.append(el("small","",name+"正文"),el("p",text?"":"small",text||"未填写，使用普通正文"));
+  }
+  container.append(block);
+}
+function renderSection(){
+  const s=current;
+  $("tabs").replaceChildren();
+  for(const [k,title] of Object.entries(sections)){
+    const b=btn(title,()=>{ section=k;renderSection(); });
+    b.setAttribute("aria-pressed",String(k===section));
+    $("tabs").append(b);
+  }
+  const tools=$("tools"), list=$("entries");
+  tools.replaceChildren();
+  list.replaceChildren();
+  if(section==="pending") return renderInbox(s,tools,list);
+  if(section==="features"){
+    tools.append(el("small","","逐项点击即保存。停用本群会暂停全部功能，保留各项选择。"));
+    for(const [name,[title,hint]] of Object.entries(switches)){
+      const line=el("label","panel choice");
+      const content=el("div","",title);
+      content.append(document.createElement("br"),el("small","",hint));
+      const input=el("input");
+      input.type="checkbox";
+      input.checked=s.features[name];
+      input.onchange=()=>{
+        const enabled=input.checked;
+        input.checked=!enabled;
+        change(settings(s,{features:{...s.features,[name]:enabled}}),title+"已"+(enabled?"开启":"关闭"));
+      };
+      line.append(content,input);
+      list.append(line);
+    }
+    return;
+  }
+  const kind=section, rows=s[kind], name=kind==="library"?"资料":sections[kind];
+  const summary=el("div","row");
+  summary.append(el("small","","共 "+rows.length+" 条"));
+  if(kind==="memories" && rows.length) summary.append(btn("清空群记忆",()=>clearMemory(s),"link danger"));
+  tools.append(summary,btn("＋ 新增"+name,()=>entryForm(s,kind),"primary"));
+  if(!rows.length){
+    const empty=el("p","panel small","还没有"+name+"。新增并审核后，可在「本群试问」查看效果。");
+    empty.id="empty";
+    list.append(empty);
+  }
+  for(const row of rows){
+    const card=el("article","entry"), head=el("div","between");
+    const status=row.recalled?"已撤回":row.approved?"已审核":"待审核";
+    const tags=el("div","row");
+    tags.append(el("span","tag "+(row.approved?"ok":row.recalled?"":"pending"),status));
+    const now=Date.now()/1000;
+    if(row.expires_at<=now || (kind==="news" && now-row.ts>604800)) tags.append(el("span","tag","已过期"));
+    if(row.ts>now) tags.append(el("span","tag","未到发布时间"));
+    head.append(el("h3","",(kinds[row.type]?kinds[row.type]+" · ":"")+row.title),tags);
+    card.append(head);
+    showBodies(card,row);
+    if(row.aliases?.length) card.append(el("small","source","别名 · "+row.aliases.join("、")));
+    if(row.source) card.append(el("small","source","出处 · "+row.source));
+    if(row.url) card.append(el("small","source",row.url));
+    if(row.ts) card.append(el("small","source","发布时间 · "+new Date(row.ts*1000).toLocaleString()));
+    if(row.expires_at) card.append(el("small","source","有效至 · "+new Date(row.expires_at*1000).toLocaleString()));
+    const foot=el("footer");
+    foot.append(btn("编辑",()=>entryForm(s,kind,row),"link"));
+    if(row.approved){
+      const prompt=kind==="library"?"查"+kinds[row.type]+" "+row.aliases[0]:
+        kind==="news"?"来点小资讯":"查群记忆 "+(row.aliases[0]||row.title);
+      foot.append(btn(kind==="news"?"试问资讯":"试问",()=>tryQuestion(s,prompt),"link"));
+    }
+    if(row.approved) foot.append(btn("撤回",()=>review(s,kind,row,false),"link danger"));
+    else foot.append(btn(row.recalled?"重新审核":"审核通过",()=>review(s,kind,row,true)));
+    card.append(foot);
+    list.append(card);
+  }
+}
+function renderInbox(s,tools,list){
+  const open=s.enabled && s.features.memory;
+  tools.append(el("small","",open?"候选只在本机待审，确认后才能查询和导出。":"请先启用本群和「功能开关」中的群记忆。"));
+  const panel=el("div","panel stack"),actions=el("div","row");
+  panel.append(el("h3","","从合成群消息中提取"),el("small","","每次回放都会替换当前批次。请在 10 分钟内处理，刷新、切群或修改其他设置后请重新提取。"));
+  for(const [mode,title] of [["demo","一键回放合成消息"],["move","模拟改期"],["cancel","模拟取消"],["recall","模拟撤回"],["native","读取已授权缓存"]]){
+    if(mode==="native" ? !sources?.native : !sources?.sample) continue;
+    const button=btn(title,()=>change({op:"discover",page:reviewPage,mode},"已重新检查来源"),mode==="demo"?"primary":"");
+    button.disabled=!open;
+    actions.append(button);
+  }
+  if(!sources) actions.append(el("small","","正在检查本群可用来源…"));
+  else if(!actions.children.length) actions.append(el("small","","本群没有已授权的合成来源。"));
+  panel.append(actions,el("small","","回放仅使用预置三群的虚构内容。独立管理台不连接宿主，读取缓存需同进程明确授权。已确认的静态快照不会随原消息撤回，请到「群记忆」撤回并重新导出。"));
+  list.append(panel);
+  if(!inbox) return;
+  const batch=inbox;
+  const source={demo:"合成回放",move:"模拟改期",cancel:"模拟取消",recall:"模拟撤回",native:"本机授权缓存"};
+  const head=el("div","between");
+  head.append(el("strong","",source[batch.mode]+" · 待审 "+batch.rows.length+" 条"),
+    el("small","","本批有效至 "+new Date(batch.expires*1000).toLocaleTimeString()),
+    btn("查看群记忆 →",()=>{section="memories";renderSection();},"link"));
+  list.append(head);
+  if(!batch.rows.length) list.append(el("div","entry small","没有新候选。已处理、同名、冲突或已失效的内容不会重复推荐。"));
+  for(const row of batch.rows){
+    const card=el("article","entry"),top=el("div","between");
+    top.append(el("h3","",row.title),el("span","tag pending",row.reason));
+    card.append(top,el("p","",row.content),el("small","source","出处 · "+row.source),
+      el("small","source","确认后可点名问「查群记忆 "+row.aliases[0]+"」"));
+    const foot=el("footer");
+    for(const [action,title,style] of [["approve","确认入库","primary"],["edit","编辑","link"],["reject","拒绝","link danger"]]){
+      foot.append(btn(title,()=>candidateForm(s,batch,row,action,title),style));
+    }
+    card.append(foot);list.append(card);
+  }
+}
+function candidateForm(s,batch,row,action,title){
+  const edit=action==="edit",approve=action==="approve";
+  const message=edit?"已修改，仍需单独确认":approve?"已加入群记忆，可按别名试问":"已拒绝，一天内不再推荐相同结论";
+  let name,aliases,content;
+  form(title,label(s),edit?"保存为待审":title,()=>{
+    if(batch!==inbox) return;
+    const req={op:"candidate",page:reviewPage,batch:batch.token,id:row.id,action};
+    if(edit) req.value={title:name.value.trim(),aliases:aliases.value.split(/[,，、]/).map(v=>v.trim()).filter(Boolean),content:content.value.trim()};
+    change(req,message);
+  });
+  if(edit){
+    name=field("标题",row.title,"限 2 至 48 字。","text",48);
+    aliases=field("查询别名",row.aliases.join("，"),"最多 6 个，逗号分隔，每个 2 至 48 字。","text",300);
+    content=field("结论",row.content,"请保留原条件和观察结果，不写入个人信息。","textarea",160);
+  }else{
+    $("fields").append(el("h3","",row.title),el("p","",row.content),el("small","","别名 · "+row.aliases.join("、")));
+  }
+  $("fields").append(el("small","","出处 · "+row.source));
+  if(row.original) $("fields").append(el("p","small","提取时的结论 · "+row.original));
+  if(approve) $("fields").append(el("small","","确认前将重查来源。活动安排从来源时间起有效 24 小时，其他结论保留至人工撤回。"));
+}
+function settings(s,patch){
+  return {op:"settings",topic:s.topic,enabled:s.enabled,features:s.features,...patch};
+}
+function lock(on){
+  busy=on;
+  $("app").inert=on;
+  $("form").inert=on;
+  $("submit").disabled=on;
+}
+async function change(data,message,destination=null){
+  if(busy) return;
+  forget();
+  const target=data.op==="add"?data.key:identity(current);
+  resetTrial();
+  const ticket=generation;
+  lock(true);
+  notify();
+  $("error").textContent="";
+  try{
+    const next=await request({...data,version:state.version,key:target});
+    if(ticket!==generation) return;
+    const reviewing=data.op==="discover" || data.op==="candidate";
+    inbox=reviewing?next:null;
+    state=reviewing?next.state:next;
+    if(reviewing) section="pending";
+    if(modal.open) modal.close();
+    current=state.spaces.find(s=>same(s,target));
+    if(data.op==="save") section=data.kind;
+    if(destination) section=destination;
+    if(data.op==="add"){
+      folded=false;
+      simulateInference=true;
+      section="memories";
+      $("question").value="";
+      $("mention").checked=true;
+      $("mode").textContent="模拟点名";
+    }
+    render();
+    if(data.op==="add") $("rooms").lastElementChild.scrollIntoView({block:"nearest",inline:"nearest"});
+    notify(message+(reviewing && data.action!=="approve"?"":" · 已保存至本机草稿"));
+    if(destination) $("tabs").scrollIntoView({block:"start"});
+  }catch(e){
+    if(modal.open) $("error").textContent=e.message;
+    else notify(e.message,true);
+  }finally{lock(false);}
+}
+function form(title,context,submit,action){
+  const target=current;
+  $("heading").textContent=title;
+  $("context").textContent=context;
+  $("error").textContent="";
+  $("fields").replaceChildren();
+  $("submit").textContent=submit;
+  $("form").onsubmit=e=>{
+    e.preventDefault();
+    if(current===target && !busy) action();
+  };
+  modal.showModal();
+}
+function field(name,value="",hint="",type="text",max=60,required=true){
+  const wrapper=el("label","",name);
+  const input=el(type==="textarea"?"textarea":type==="select"?"select":"input");
+  if(type==="select"){
+    for(const [key,title] of Object.entries(kinds)) input.add(new Option(title,key));
+  }else if(type==="textarea") input.rows=3;
+  else input.type=type;
+  input.value=value;
+  input.required=required;
+  input.autocomplete="off";
+  if(type==="datetime-local") input.step=1;
+  else if(type!=="select") input.maxLength=max;
+  wrapper.append(input);
+  if(hint) wrapper.append(el("small","",hint));
+  $("fields").append(wrapper);
+  return input;
+}
+const dateValue=ts=>{
+  if(!ts) return "";
+  const d=new Date(ts*1000);
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,19);
+};
+const seconds=input=>Math.floor(new Date(input.value).getTime()/1000);
+function entryForm(s,kind,row={}){
+  const name=kind==="library"?"资料":sections[kind];
+  form((row.id?"编辑":"新增")+name,label(s)+"。保存后需单独审核，原答复会立即停用。","保存为待审",()=>{
+    const value={title:title.value.trim()};
+    if(type) value.type=type.value;
+    if(content) value.content=content.value.trim();
+    if(type?.value==="faq"){
+      const versions={};
+      for(const [k,input] of Object.entries(variants)){
+        if(input.value.trim()) versions[k]=input.value.trim();
+      }
+      if(Object.keys(versions).length) value.variants=versions;
+    }
+    if(source) value.source=source.value.trim();
+    if(url) value.url=url.value.trim();
+    if(date) value.ts=seconds(date);
+    if(expiry?.value) value.expires_at=seconds(expiry);
+    if(aliases) value.aliases=aliases.value.split(/[,，、]/).map(v=>v.trim()).filter(Boolean);
+    change({op:"save",kind,id:row.id??null,value},name+"已转为待审");
+  });
+  const type=kind==="library"?field("类型",row.type||"work","","select"):null;
+  const title=field("标题",row.title);
+  const aliases=kind==="news"?null:field("检索别名",row.aliases?.join("，"),
+    type?"必填，限文字和数字，多个别名用逗号分隔。":"多个别名用逗号分隔。常用问句对应「新手入门」「近期决定」「群规」，自定义条目可试问「查群记忆 关键词」。",
+    "text",600,!!type);
+  const content=kind==="news"?null:field(type?"普通正文":"内容",row.content,"请用单段文字，不含链接或个人信息。","textarea",type?180:380);
+  const variants={};
+  if(type){
+    variants.beginner=field("入门正文（可选）",row.variants?.beginner,
+      "打印故障可说明第一步、观察点和术语。限 180 字，留空用普通正文。","textarea",180,false);
+    variants.advanced=field("进阶正文（可选）",row.variants?.advanced,
+      "可说明判断依据和单变量对照。三个版本使用同一来源，编辑后整条重审。","textarea",180,false);
+    type.onchange=()=>{
+      for(const input of Object.values(variants)){
+        input.parentElement.hidden=input.disabled=type.value!=="faq";
+      }
+    };
+    type.onchange();
+  }
+  const source=type?null:field("出处",row.source,"填写合成来源名称。","text",40);
+  const url=kind==="memories"?null:field("HTTPS 来源网址",row.url,"例如 https://example.org/guide，无参数。","url",280);
+  const date=kind==="news"?field("发布时间",dateValue(row.ts||Math.floor(Date.now()/1000)),"仅近七天的已审资讯可见。","datetime-local"):null;
+  const expiry=type?null:field("有效至（可选）",dateValue(row.expires_at),"按本机时间，留空表示不另设期限。","datetime-local",0,false);
+  title.focus();
+}
+function review(s,kind,row,approve){
+  const title=approve?"确认审核通过":"确认撤回";
+  form(title,label(s),title,()=>change({op:"review",kind,id:row.id,value:approve?"approve":"withdraw"},
+    approve?"审核已通过":"已撤回"));
+  $("fields").append(el("h3","",(kinds[row.type]?kinds[row.type]+" · ":"")+row.title));
+  showBodies($("fields"),row);
+  for(const value of [row.aliases?.join("、"),row.source,row.url]){
+    if(value) $("fields").append(el("p","",value));
+  }
+  if(row.ts) $("fields").append(el("small","","发布时间 · "+new Date(row.ts*1000).toLocaleString()));
+  if(row.expires_at) $("fields").append(el("small","","有效至 · "+new Date(row.expires_at*1000).toLocaleString()));
+  $("fields").append(el("small","",approve?"仅在有效期内、群和相关功能已开启时可供试问。":"撤回后不再用于本群回复，草稿仍保留。"));
+}
+function clearMemory(s){
+  form("清空本群的 "+s.memories.length+" 条群记忆？",label(s),"确认永久清空",()=>{
+    change({op:"clear",confirm:confirm.value},"本群记忆已清空");
+  });
+  $("fields").append(el("p","danger","包括待审和已撤回条目。清空无法撤销，资料库、资讯及其他群不受影响。"));
+  const confirm=field("请完整输入群 ID", "",s.group,"text",140);
+  confirm.focus();
+}
+$("add").onclick=()=>{
+  form("新增合成群","保存后绑定身份不可修改。新群默认停用，请仅使用虚构 ID。","创建群",()=>{
+    change({op:"add",key:[platform,account,group].map(input=>input.value.trim()),topic:title.value.trim()},"已创建群，请按需启用");
+  });
+  const title=field("群主题");
+  const platform=field("平台 ID",current.platform_id,"","text",128);
+  const account=field("账号 ID",current.account_id,"","text",128);
+  const group=field("原生群 ID","","例如 design-2@chatroom，不能填写群名称。","text",128);
+  title.focus();
+};
+$("rename").onclick=()=>{
+  form("修改群主题",label(current),"保存主题",()=>change(settings(current,{topic:title.value.trim()}),"群主题已更新"));
+  const title=field("显示主题",current.topic);
+  title.focus();
+};
+$("toggle").onclick=()=>change(settings(current,{enabled:!current.enabled}),current.enabled?"本群已停用":"本群已启用");
+$("cancel").onclick=()=>modal.close();
+modal.oncancel=e=>{if(busy) e.preventDefault();};
+$("export").onclick=()=>{
+  form("导出全部 "+state.spaces.length+" 个群","ZIP 仅含 spaces.json 和 library.json。","下载 ZIP",async()=>{
+    lock(true);
+    try{
+      const blob=await request({op:"export",version:state.version});
+      const a=el("a");
+      a.href=URL.createObjectURL(blob);
+      a.download="xiafei-groups.zip";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      modal.close();
+    }catch(e){$("error").textContent=e.message;}
+    finally{lock(false);}
+  });
+  $("fields").append(el("p","","包含所有群的绑定、开关和资料。插件导入的问答与资讯只导出已审且未撤回的条目。其他手工条目包含待审、已撤回及过期内容。不会写入宿主或改变权限。"));
+};
+async function ask(){
+  const text=$("question").value.trim();
+  if(busy || !text) return $("question").focus();
+  const ticket=++generation;
+  const target=current;
+  const token=previous;
+  const interactive=!$("simulation").hidden;
+  // 试问游标只用一次。并发输入另开本页会话，迟到的旧请求不能覆盖它。
+  if(!token) page=newPage();
+  forget();
+  $("diagnostic").textContent="";
+  $("answer").textContent="正在按本群资料试问…";
+  try{
+    const data=await request({op:"preview",version:state.version,key:identity(target),text,
+                              mention:$("mention").checked,page,previous:token,
+                              ...(interactive?{scenario:$("scenario").value}:{})});
+    if(ticket!==generation || current!==target) return;
+    previous=data.cursor||data.next||null;
+    if(data.next){
+      const row=target.library.find(r=>r.id===data.library_ids[0]);
+      const prompts=data.used_detail?["从头讲","按进阶讲","链接呢？"]:
+        row?.type==="work"?["那怎么装？","链接呢？"]:["链接呢？","出处呢？"];
+      const replies={拉丝:["回抽是什么？","没动过","回抽距离和速度都单独测试过了。"],
+                     翘边:["热床是啥？","没动过","我已经对比过几组床温了"]};
+      if(data.probe) prompts.unshift(...replies[data.probe]);
+      $("continue").replaceChildren(el("small","",data.probe?"接着回答这句澄清，或在上方自由输入":"接着试问一次"),
+        ...prompts.map(q=>btn(q,()=>tryQuestion(target,q))));
+      $("continue").hidden=false;
+    }
+    const reason=text==="试打指南" && data.reason==="off"?"本机未加载指南扩展。":reasons[data.reason];
+    $("answer").textContent=data.reply||"保持静默 · "+(reason||"当前没有可用答复。");
+    let basis="";
+    if(interactive && data.used_detail){
+      if(data.history) basis="沿用本页近期同题经验，不续期";
+      else if(data.confirmed) basis="采用所选合成确认记录，不写入临时经验";
+      else if(data.evidence) basis="依据本次自述，已暂记同题经验。可再试一句普通问法或说明实际情况来纠正";
+      else if(data.probe) basis="证据不足，先答再问一句";
+      else basis="仅按这次问法选答，不记录经验";
+    }
+    $("diagnostic").textContent=[detailLabel(data),basis].filter(Boolean).join(" · ");
+    if(data.calibrated){
+      const row=target.library.find(r=>r.id===data.library_ids[0]);
+      $("continue").replaceChildren(btn("用普通问法再试首答",()=>tryQuestion(target,row.title+"怎么办？"),"link"));
+      $("continue").hidden=false;
+    }
+    if(interactive) $("answer").scrollIntoView({block:"nearest"});
+  }catch(e){if(ticket===generation) $("answer").textContent=e.message;}
+}
+function setupTrial(s,eligible=[]){
+  const active=!!(s.answer_policy?.infer_experience && s.answer_policy?.two_turn);
+  $("simulation").hidden=$("quickInfo").hidden=!active;
+  $("trial").classList.toggle("twoTurn",active);
+  const select=$("scenario");
+  select.replaceChildren(new Option("无记录","none"));
+  const questions=new Set();
+  if(active){
+    for(const r of s.library){
+      if(!eligible.includes(r.id)) continue;
+      for(const level of ["beginner","advanced"]){
+        select.add(new Option("已确认"+levels[level]+" · "+r.title,level+":"+r.id));
+      }
+      questions.add(r.title+"怎么办？");
+    }
+  }
+  select.disabled=select.options.length===1;
+  if(select.disabled) select.options[0].text="暂无可校准的已审资料";
+  for(const text of ["新手怎么入门？","我们群上次定了什么？","能做什么"]) questions.add(text);
+  $("examples").replaceChildren(...Array.from(questions,q=>btn(q,()=>tryQuestion(s,q))));
+}
+async function clearTrial(resetChoice){
+  const oldPage=page;
+  if(resetChoice){
+    $("scenario").value="none";
+    $("question").value="";
+  }
+  forget();
+  page=newPage();
+  resetTrial();
+  const ticket=generation;
+  $("answer").textContent="已开始新的本机试问。点普通问法或自由输入，查看首答。";
+  try{
+    await request({op:"forget_trial",version:state.version,key:identity(current),page:oldPage});
+  }catch(e){if(ticket===generation) $("answer").textContent=e.message;}
+}
+$("scenario").onchange=()=>clearTrial(false);
+$("clearTrial").onclick=()=>clearTrial(true);
+$("ask").onclick=ask;
+$("question").oninput=resetTrial;
+$("mention").onchange=()=>{ forget();$("mode").textContent=$("mention").checked?"模拟点名":"普通发言";resetTrial(); };
+request({op:"state"}).then(data=>{state=data;pick(data.spaces[0]);}).catch(e=>{
+  $("topic").textContent="无法读取草稿";
+  notify(e.message,true);
+});
+</script>
+</body>
+</html>

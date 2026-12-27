@@ -1,0 +1,9 @@
+name: astrbot_plugin_xiafei_groups
+display_name: 夏飞小助手 · 社群版
+desc: "按群维护已审问答、记忆与资讯。可离线试问。仅限专用隔离实例，关闭配置仍会拦截匹配平台事件。"
+author: 夏飞工作室
+version: v0.1.0
+repo: https://github.com/heyxiafei/astrbot_plugin_xiafei_groups
+astrbot_version: ">=4.30.5,<5"
+support_platforms:
+  - wechat_native

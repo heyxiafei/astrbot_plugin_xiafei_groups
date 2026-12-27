@@ -1,0 +1,26 @@
+# 默认只收录本版源文件和两个合成样例。其他路径（包括草稿、配置、
+# 记忆、数据库、导出包、日志、密钥和缓存）一律忽略。
+*
+!/.gitignore
+!/LICENSE
+!/README.md
+!/metadata.yaml
+!/_conf_schema.json
+!/main.py
+!/adaptive.py
+!/candidates.py
+!/experience.py
+!/followup.py
+!/group_space.py
+!/ledger.py
+!/library.py
+!/preview.py
+!/readonly.py
+!/admin.html
+!/admin_server.py
+!/group_admin.py
+!/plugin_import.py
+!/check_preview.py
+!/tests/
+!/tests/spaces.example.json
+!/tests/library.spaces.example.json

@@ -1,0 +1,7 @@
+[
+  {"id":"box","groups":["room@chatroom"],"type":"work","title":"试打收纳箱","aliases":["试打收纳箱","试打箱"],"content":"下载页里选试打版，先打印箱体。","url":"https://example.org/models/box","approved":true,"recalled":false},
+  {"id":"assembly","groups":["room@chatroom"],"type":"tutorial","title":"试打收纳箱装配教程","aliases":["试打收纳箱","试打箱","试打箱装配"],"content":"先装箱盖，再从侧面插入转轴。","url":"https://example.org/guides/box","approved":true,"recalled":false},
+  {"id":"stringing","groups":["room@chatroom"],"type":"faq","title":"PLA 拉丝","aliases":["PLA拉丝","PLA有拉丝"],"content":"先检查耗材是否受潮，再用同一模型对比回抽设置。","url":"https://example.org/faq/pla","approved":true,"recalled":false},
+  {"id":"intro","groups":["ai@chatroom"],"type":"tutorial","title":"AI 入门教程","aliases":["入门","AI入门","提问练习"],"content":"把同一段示例文字分别改写成一句话和三条要点，对照遗漏了哪些信息。","url":"https://example.org/guides/ai","approved":true,"recalled":false},
+  {"id":"pair","groups":["home@chatroom"],"type":"faq","title":"配网说明","aliases":["配网","连接失败"],"content":"确认手机和设备在同一网络，按说明检查配对指示灯，再重新添加设备。","url":"https://example.org/faq/pair","approved":true,"recalled":false}
+]
